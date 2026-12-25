@@ -2,14 +2,6 @@
 
 **An end-to-end Deep Learning project that automatically generates natural-language descriptions for images using CNN and LSTM.**
 
-\<p align="center">
-&#x20; \<img src="assets/app-screenshot.webp" alt="AI Image Caption Generator application screenshot" width="850"/>
-\</p>
-
-\<p align="center">
-&#x20; \<strong>Upload an image. Generate an AI-powered caption.\</strong>
-\</p>
-
 ---
 
 ## 📌 Overview
