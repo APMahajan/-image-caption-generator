@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+
+dataset/Images/
+dataset/captions.txt
+dataset/cleaned_captions.csv
+
+image_features.npy
