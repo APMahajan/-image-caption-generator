@@ -1,496 +1,259 @@
+# 🖼️ AI Image Caption Generator
 
-\# 🖼️ AI Image Caption Generator
+**An end-to-end Deep Learning project that automatically generates natural-language descriptions for images using CNN and LSTM.**
 
+\<p align="center">
+&#x20; \<img src="assets/app-screenshot.webp" alt="AI Image Caption Generator application screenshot" width="850"/>
+\</p>
 
+\<p align="center">
+&#x20; \<strong>Upload an image. Generate an AI-powered caption.\</strong>
+\</p>
 
-\*\*An End-to-End Deep Learning Project using CNN (MobileNetV2) and LSTM\*\*
+---
 
+## 📌 Overview
 
+AI Image Caption Generator is a Deep Learning application that understands the visual content of an image and generates a meaningful text description.
 
-Generate natural-language descriptions from images using Deep Learning and Computer Vision.
+The project combines **MobileNetV2 (CNN)** for image feature extraction and **LSTM (RNN)** for sequence generation.
 
+It uses the Flickr8k dataset to train the model and provides an interactive interface built with Streamlit.
 
+## ✨ Features
 
-<p align="center">
+- Upload images in JPG, JPEG, or PNG format.
+- Extract image features using pretrained MobileNetV2.
+- Generate captions using an LSTM-based model.
+- Interactive Streamlit user interface.
+- Display generated captions instantly.
+- Copy generated captions.
+- End-to-end image preprocessing and model training pipeline.
 
-&#x20; <img src="assets/app-screenshot.webp" alt="ImageCaption AI Application" width="850"/>
+## 🧠 Model Architecture
 
-</p>
-
-
-
-\## 🚀 Project Overview
-
-
-
-The AI Image Caption Generator is a Deep Learning application that automatically generates textual descriptions for uploaded images.
-
-
-
-The project combines Computer Vision and Natural Language Processing (NLP) to understand image features and generate captions.
-
-
-
-Users can upload an image through the Streamlit web interface and receive an AI-generated caption.
-
-
-
-\## ✨ Features
-
-
-
-\- Upload images in JPG, JPEG, and PNG formats.
-
-\- Preview uploaded images.
-
-\- Extract image features using MobileNetV2.
-
-\- Generate captions using an LSTM network.
-
-\- Interactive Streamlit user interface.
-
-\- Pretrained CNN weights from ImageNet.
-
-
-
-\## 🧠 Model Architecture
-
-
-
-This project follows a CNN + LSTM encoder-decoder approach.
-
-
+The project uses an encoder-decoder architecture.
 
 ```text
-
-&#x20;            Input Image
-
-&#x20;                 |
-
-&#x20;                 v
-
-&#x20;         MobileNetV2 CNN
-
-&#x20;         (Feature Extractor)
-
-&#x20;                 |
-
-&#x20;                 v
-
-&#x20;         1280-Dimensional
-
-&#x20;           Feature Vector
-
-&#x20;                 |
-
-&#x20;                 v
-
-&#x20;         Image + Text Embedding
-
-&#x20;                 |
-
-&#x20;                 v
-
-&#x20;             LSTM Layer
-
-&#x20;                 |
-
-&#x20;                 v
-
-&#x20;        Word-by-Word Prediction
-
-&#x20;                 |
-
-&#x20;                 v
-
-&#x20;          Generated Caption
-
+             Input Image
+                  |
+                  v
+              MobileNetV2
+                  |
+                  v
+          Image Feature Vector
+               (1280)
+                  |
+                  v
+             Dense Layer
+                  |
+                  |
+                  +------------------+
+                                     |
+Caption Text                         |
+     |                               |
+     v                               |
+  Tokenization                       |
+     |                               |
+     v                               |
+  Embedding Layer                    |
+     |                               |
+     +---------------+---------------+
+                     |
+                     v
+                 LSTM Layer
+                     |
+                     v
+              Dense + Softmax
+                     |
+                     v
+             Generated Caption
 ```
 
-
-
-\### 1. MobileNetV2 (CNN)
-
-
-
-\- Uses pretrained ImageNet weights.
-
-\- Removes the original classification head.
-
-\- Extracts a 1280-dimensional image feature vector.
-
-\- Input image size: 224 × 224 pixels.
-
-
-
-\### 2. LSTM (Language Generator)
-
-
-
-\- Converts captions into numerical sequences.
-
-\- Uses an embedding layer.
-
-\- Combines image features with text representations.
-
-\- Predicts the next word sequentially.
-
-\- Stops generation when the end token is reached.
-
-
-
-\## 📊 Dataset Information
-
-
-
-\### Flickr8k Dataset
-
-
-
-\*\*Important: This model is trained specifically on the Flickr8k dataset.\*\*
-
-
-
-Dataset details:
-
-
-
-| Information | Details |
-
-|---|---|
-
-| Dataset | Flickr8k |
-
-| Images | Approximately 8,000 |
-
-| Captions per image | 5 |
-
-| Total captions | Approximately 40,000 |
-
-| Task | Image Caption Generation |
-
-
-
-Dataset source:
-
-
-
-\[Flickr8k Dataset – Kaggle](https://www.kaggle.com/datasets/adityajn105/flickr8k)
-
-
-
-\### Dataset Limitation
-
-
-
-The model learns image-caption relationships from the Flickr8k dataset.
-
-
-
-Therefore:
-
-\- It performs best on image content similar to the training dataset.
-
-\- It may generate incorrect captions for unfamiliar objects or complex scenes.
-
-\- It is not a universal image recognition or captioning system.
-
-\- Prediction quality depends on the training data and learned visual-language relationships.
-
-
-
-The dataset is not included in this repository. Download it separately and follow its applicable terms of use.
-
-
-
-\## 🛠️ Technology Stack
-
-
-
-| Technology | Usage |
-
-|---|---|
-
-| Python | Programming |
-
-| TensorFlow | Deep Learning |
-
-| Keras | Neural Network implementation |
-
-| MobileNetV2 | Image feature extraction |
-
-| LSTM | Caption generation |
-
-| NumPy | Numerical processing |
-
-| Pandas | Dataset preprocessing |
-
-| Pillow | Image processing |
-
-| Streamlit | Web application |
-
-
-
-\## 📁 Project Structure
-
-
+### Technologies used in the model
+
+| Component   | Description                           |
+| ----------- | ------------------------------------- |
+| MobileNetV2 | Image feature extraction              |
+| Embedding   | Word representation                   |
+| LSTM        | Caption sequence generation           |
+| Dense       | Feature transformation and prediction |
+| Softmax     | Next-word probability prediction      |
+
+## 🛠️ Tech Stack
+
+- **Language:** Python
+- **Deep Learning:** TensorFlow / Keras
+- **Computer Vision:** MobileNetV2
+- **NLP:** Tokenization and sequence padding
+- **Frontend:** Streamlit
+- **Data Processing:** NumPy, Pandas
+- **Visualization:** Matplotlib
+
+## 📂 Project Structure
 
 ```text
-
 image-caption-generator/
-
 │
-
-├── assets/
-
-│   └── app-screenshot.webp
-
-│
-
-├── dataset/
-
-│   ├── Images/
-
-│   ├── captions.txt
-
-│   └── cleaned\_captions.csv
-
-│
-
-├── demo\_images/
-
-│
-
 ├── app.py
-
-├── check\_dataset.py
-
-├── preprocess\_captions.py
-
-├── extract\_features.py
-
-├── train\_model.py
-
-├── find\_demo\_images.py
-
+├── train_model.py
+├── extract_features.py
+├── preprocess_captions.py
+├── check_dataset.py
+├── find_demo_images.py
 │
-
-├── caption\_model.keras
-
+├── dataset/
+│   ├── Images/
+│   ├── captions.txt
+│   └── cleaned_captions.csv
+│
+├── assets/
+│   └── app-screenshot.webp
+│
+├── caption_model.keras
 ├── tokenizer.pkl
-
-├── max\_length.txt
-
-├── image\_features.npy
-
+├── max_length.txt
 │
-
 ├── requirements.txt
-
-├── .gitignore
-
-└── README.md
-
+├── README.md
+└── .gitignore
 ```
 
+*The dataset, generated feature files, and trained model artifacts may be stored separately depending on their size and GitHub upload availability.*
 
+## 📊 Dataset
 
-\*Some large dataset and generated files may be excluded from the GitHub repository.\*
+This project uses the **Flickr8k dataset**.
 
+- Approximately 8,000 images.
+- Five human-written captions per image.
+- Approximately 40,000 captions.
+- Used for image-caption training and evaluation.
 
+The dataset is used to teach the model the relationship between visual features and natural-language descriptions.
 
-\## ⚙️ Installation and Setup
+## ⚙️ Installation and Setup
 
-
-
-\### Prerequisites
-
-
-
-\- Python 3.10–3.12
-
-\- pip
-
-\- Git
-
-
-
-\### Step 1: Clone the repository
-
-
+### 1. Clone the repository
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-cd image-caption-generator
-
+git clone https://github.com/APMahajan/-image-caption-generator.git
 ```
 
-
-
-\### Step 2: Create a virtual environment
-
-
+### 2. Navigate to the project
 
 ```bash
+cd -image-caption-generator
+```
 
+### 3. Create a virtual environment
+
+```bash
 python -m venv venv
-
 ```
 
-
-
-Activate on Windows:
-
-
+Activate it on Windows:
 
 ```powershell
-
-venv\\Scripts\\activate
-
+venv\Scripts\activate
 ```
 
-
-
-\### Step 3: Install dependencies
-
-
+### 4. Install dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+### 5. Prepare the dataset
 
+Download the Flickr8k dataset and arrange the files as follows:
 
-\### Step 4: Prepare trained model files
+```text
+dataset/
+├── Images/
+└── captions.txt
+```
 
-
-
-Ensure these files exist in the project root:
-
-
-
-\- `caption\_model.keras`
-
-\- `tokenizer.pkl`
-
-\- `max\_length.txt`
-
-
-
-These files are required to run the application.
-
-
-
-If they are not included in the repository, obtain them separately before running the app.
-
-
-
-\### Step 5: Run the application
-
-
+### 6. Run preprocessing
 
 ```bash
-
-streamlit run app.py
-
+python preprocess_captions.py
 ```
 
+### 7. Extract image features
 
+```bash
+python extract_features.py
+```
+
+### 8. Train the model
+
+```bash
+python train_model.py
+```
+
+Training generates the model and tokenizer artifacts required for inference.
+
+### 9. Run the application
+
+Ensure the trained model artifacts are available, then execute:
+
+```bash
+streamlit run app.py
+```
 
 Open the local URL displayed in your terminal.
 
+## 📈 Training Details
 
+| Parameter               | Value                           |
+| ----------------------- | ------------------------------- |
+| Dataset                 | Flickr8k                        |
+| Image feature extractor | MobileNetV2                     |
+| Feature dimensions      | 1280                            |
+| Embedding dimensions    | 128                             |
+| LSTM units              | 128                             |
+| Dropout                 | 0.3                             |
+| Optimizer               | Adam                            |
+| Loss function           | Sparse Categorical Crossentropy |
+| Maximum epochs          | 15                              |
+| Training stopped        | 12 epochs (Early Stopping)      |
 
-\## 🔬 Training Workflow
+## ⚠️ Limitations
 
+- The model is trained on Flickr8k, so its vocabulary and visual understanding are limited.
+- It may generate inaccurate captions for unfamiliar objects or complex scenes.
+- It does not have the broad visual understanding of modern vision-language models.
+- Generated captions should be treated as predictions, not guaranteed facts.
 
+## 🚀 Future Improvements
 
-The training pipeline consists of:
+- Train on larger image-caption datasets.
+- Experiment with attention mechanisms.
+- Implement Transformer-based caption generation.
+- Improve caption quality using beam search.
+- Evaluate using BLEU, METEOR, and CIDEr.
+- Deploy the application for public access.
 
+## 🎯 Learning Outcomes
 
+Through this project, I explored:
 
-1\. Load Flickr8k images and captions.
+- CNN-based image feature extraction.
+- NLP preprocessing and tokenization.
+- Word embeddings and sequence padding.
+- LSTM-based sequence generation.
+- Combining Computer Vision and Natural Language Processing.
+- Building and deploying a Deep Learning application using Streamlit.
 
-2\. Clean captions and convert text to lowercase.
+## 👨‍💻 Author
 
-3\. Remove punctuation and unnecessary characters.
+**Atul Mahajan**
 
-4\. Add `startseq` and `endseq` tokens.
+GitHub: [APMahajan](https://github.com/APMahajan)
 
-5\. Extract image features using MobileNetV2.
+Project Repository: [AI Image Caption Generator](https://github.com/APMahajan/-image-caption-generator)
 
-6\. Tokenize captions into numerical sequences.
+---
 
-7\. Train the CNN + LSTM caption generation model.
-
-8\. Save the trained model and tokenizer.
-
-9\. Use the saved model for caption generation.
-
-
-
-\### Training Configuration
-
-
-
-| Parameter | Value |
-
-|---|---|
-
-| Dataset | Flickr8k |
-
-| CNN | MobileNetV2 |
-
-| Image size | 224 × 224 |
-
-| Feature dimensions | 1280 |
-
-| Embedding dimension | 128 |
-
-| LSTM units | 128 |
-
-| Dropout | 0.3 |
-
-| Batch size | 16 |
-
-| Maximum epochs | 15 |
-
-| Early stopping | Enabled |
-
-| Completed epochs | 12 |
-
-
-
-\## 🖥️ Application Workflow
-
-
-
-1\. Launch the Streamlit application.
-
-2\. Upload an image.
-
-3\. Preview the uploaded image.
-
-4\. Click Generate Caption.
-
-5\. The CNN extracts image features.
-
-6\. The LSTM generates a caption.
-
-7\. Display the generated caption.
-
-
-
-\## ⚠️ Limitations
-
-
-
-\- Training is based on the Flickr8k
-
-
-# -image-caption-generator
-bce43c65d68664d4d8c3567a63b6bbbd962ddffe
+\<p align="center">   ⭐ If you find this project useful, consider giving it a star! \</p>
