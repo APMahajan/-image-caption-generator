@@ -1,3 +1,4 @@
+
 \# 🖼️ AI Image Caption Generator
 
 
@@ -490,3 +491,6 @@ The training pipeline consists of:
 
 \- Training is based on the Flickr8k
 
+
+# -image-caption-generator
+bce43c65d68664d4d8c3567a63b6bbbd962ddffe
